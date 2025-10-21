@@ -1,0 +1,65 @@
+<script src="{{ ASSETS_ROOT }}/js/core/popper.min.js"></script>
+<script src="{{ ASSETS_ROOT }}/js/core/bootstrap.min.js"></script>
+<script src="{{ ASSETS_ROOT }}/js/plugins/perfect-scrollbar.min.js"></script>
+<script src="{{ ASSETS_ROOT }}/js/plugins/smooth-scrollbar.min.js"></script>
+
+
+<!-- handle click on map  -->
+
+<script>
+
+    var map = L.map('map').setView([-26.202779, 134.417269], 4);
+    var marker = L.marker(['{{ latitude }}', '{{ longitude }}']).addTo(map);
+    var ScanButton = document.getElementById("Scan");
+
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+
+    map.on('click',(event) => {
+
+      let vlat = event.latlng.lat
+      let vlng = event.latlng.lng
+
+      fetch(`/ClickMap?latitude=${vlat}&longitude=${vlng}`);
+
+      updatesmap(vlat, vlng);
+
+    })
+
+    ScanButton.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      let vAddress1 = document.getElementById("Address1").value
+      let vAddress2 = document.getElementById("Address2").value
+      let vSuburb = document.getElementById("Suburb").value
+      let vState = document.getElementById("State").value
+      let vPostcode = document.getElementById("Postcode").value
+
+      fetch(`/ScanAddress?Address1=${vAddress1}&Address2=${vAddress2}&Suburb=${vSuburb}&State=${vState}&Postcode=${vPostcode}`)
+      .then(response =>response.json()).then(result => {
+        let vlat = result.latitude
+        let vlng = result.longitude
+
+        updatesmap(vlat, vlng);
+
+      });    
+
+    });
+    
+
+    function updatesmap(vlat, vlng) {
+      if(vlat== '0')
+      {
+        alert("Address fields can't recognize!");
+      }
+      else
+      {
+        map.removeLayer(marker);
+        marker = L.marker([vlat ,vlng]).addTo(map)
+      }
+    }
+
+</script>

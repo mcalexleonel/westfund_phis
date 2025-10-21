@@ -1,0 +1,160 @@
+
+{% load static %}
+
+
+    <div class="form-element">
+        <div class="row">
+
+            <div class="col-lg-6">
+                <div class="row">
+
+                    <div class="col-12">
+                        <div class="card card-default card-md mb-4">
+
+                            <div class="card-body">
+
+
+                                <div class="form-group select-px-15">
+                                    <label for="cover_type" class="il-gray fs-14 fw-500 align-center mb-10">Product Type</label>
+                                    <select name="product" id="product" class="form-control  form-control-lg" required>
+
+                                        <option value="{{filters.product}}">{{filters.product}}</option>
+                                        
+                                        {% for ProductType in lst_ProductType %}
+                                            {% if filters.product != ProductType %}
+                                                <option value="{{ProductType}}">{{ProductType}}</option>
+                                            {% endif %}
+                                        {% endfor %}
+                                        
+                                    </select>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="card card-default card-md mb-4">
+
+                            <div class="card-body pb-md-30">
+
+                                
+                                <div class="form-group select-px-15">
+                                    <div class="dm-switch-wrap">
+                                        <div class="form-check form-switch form-switch-primary form-switch-sm">
+                                            {% if filters.is_open %}
+                                                <input name="isopen" type="checkbox" class="form-check-input" id="isopen" checked>
+                                                <label class="form-check-label" for="isopen"></label>
+                                            {% else %}
+                                                <input name="isopen" type="checkbox" class="form-check-input" id="isopen">
+                                                <label class="form-check-label" for="isopen"></label>
+                                            {% endif %}
+                            
+                                            <a>Open Products</a>
+                            
+                                        </div>
+                                        
+                                    </div>
+                                
+                                </div>
+
+
+                                <div class="form-group select-px-15">
+
+                                    <div class="dm-switch-wrap">
+                                        <div class="form-check form-switch form-switch-primary form-switch-sm">
+                                            {% if filters.non_corporate %}
+                                                <input name="noncorporate" type="checkbox" class="form-check-input" id="noncorporate" checked>
+                                                <label class="form-check-label" for="noncorporate"></label>
+                                            {% else %}
+                                                <input name="noncorporate" type="checkbox" class="form-check-input" id="noncorporate">
+                                                <label class="form-check-label" for="noncorporate"></label>
+                                            {% endif %}
+                                            <a>Exclude Corporate</a>
+                                        </div>
+                                    </div>
+                                </div>
+                
+    
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-6">
+                <div class="row">
+
+                    <div class="col-12">
+                        <div class="card card-default card-md mb-4">
+
+                            <div class="card-body">
+
+
+                                <div class="form-group select-px-15">
+                                    <label for="cover_type" class="il-gray fs-14 fw-500 align-center mb-10">Cover Type</label>
+                                    <select name="cover_type" id="cover_type" class="form-control px-15">     
+                                        
+                                        <option value="{{filters.coverType}}">{{filters.coverType}}</option>
+
+                                        {% for covertypes in lst_Covertypes %}
+                                            {% if filters.coverType != covertypes %}
+                                                <option value="{{covertypes}}">{{covertypes}}</option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="card card-default card-md mb-4">
+
+                            <div class="card-body pb-md-30">
+
+                                <div class="form-group select-px-15">
+                                    <label for="cover_state" class="il-gray fs-14 fw-500 align-center mb-10">Cover State</label>
+                                    <select name="cover_state" id="cover_state" class="form-control px-15">
+                                        
+                                        <option value="{{filters.coverState}}">{{filters.coverState}}</option>
+
+                                        {% for states in lst_State %}
+                                            {% if filters.coverState != states %}
+                                                <option value="{{states}}">{{states}}</option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+

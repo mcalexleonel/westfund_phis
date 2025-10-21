@@ -1,0 +1,383 @@
+
+{% load static %}
+
+{% if progress == 1 %}
+
+    <div class="row justify-content-center">
+        <div class="col-xl-8">
+
+            <div class="checkout-progress-indicator content-center">
+                <div class="checkout-progress">
+                    
+                    <div class="step current" id="1">
+                        <span>1</span>
+                        <span>Product</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="2">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 2 %}">2</a>
+                        </span>
+                        <span>Main Cover</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="3">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 3 %}">3</a>
+                        </span>
+                        <span>Optional</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="4">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 4 %}">4</a>
+                        </span>
+                        <span>Compare Cover</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'phis:steps_post' %}">
+                {% csrf_token %}
+                <div class="row justify-content-center">
+                    <div class="col-xl-12 col-lg-8 col-sm-10">
+                        <div class="card checkout-shipping-form px-30 pt-2 pb-30 border-color">
+    
+                            <div class="card-header border-bottom-0 align-content-start pb-sm-0 pb-1 px-0">
+                                <h4 class="fw-500">1. Please select a product</h4>
+                            </div>
+    
+                            <div class="card-body px-0 pb-0">
+
+                                {% include 'phis/components/section1/product.html' %}
+
+                                <div class="d-flex pt-15 justify-content-md-end justify-content-center">
+                                    <button name="jumpstep2" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                        Next<i class="ms-10 me-0 las la-arrow-right"></i>
+                                    </button>
+                                </div>
+                                
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+{% elif progress == 2 %}
+
+    <div class="row justify-content-center">
+        <div class="col-xl-8">
+
+            <div class="checkout-progress-indicator content-center">
+
+                <div class="checkout-progress">
+                    
+                    <div class="step" id="1">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 1 %}">1</a>
+                        </span>
+                        <span>Product</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+
+                    <div class="step current" id="2">
+                        <span>2</span>
+                        <span>Main Cover</span>
+                    </div>
+
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="3">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 3 %}">3</a>
+                        </span>
+                        <span>Optional</span>
+                    </div>
+                    
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="4">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 4 %}">4</a>
+                        </span>
+                        <span>Compare Cover</span>
+                    </div>
+
+                </div>
+
+            </div>
+            
+            <form method="post" action="{% url 'phis:steps_post' %}">
+                {% csrf_token %}
+                <div class="row justify-content-center">
+                    <div class="col-xl-12 col-lg-8 col-sm-10">
+                        <div class="card checkout-shipping-form px-30 pt-2 pb-30 border-color">
+                            
+                            <div class="card-header border-bottom-0 align-content-start pb-sm-0 pb-1 px-0">
+                                <h4 class="fw-500">2. Please select cover type features</h4>
+                            </div>
+                            
+                            <div class="card-body px-0 pb-0">
+
+                                {% include 'phis/components/section2/companies.html' %}
+                                
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="r-flex pt-15 justify-content-md-end justify-content-center">
+                                            <a href="{% url 'phis:steps_get' 1 %}" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Back<i class="ms-10 me-0 las la-arrow-left"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="d-flex pt-15 justify-content-md-end justify-content-center">
+                                            <button name="jumpstep3" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Next<i class="ms-10 me-0 las la-arrow-right"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form>    
+
+        </div>
+    </div>
+
+{% elif progress == 3 %}
+
+    <div class="row justify-content-center">
+        <div class="col-xl-8">
+
+            <div class="checkout-progress-indicator content-center">
+                <div class="checkout-progress">
+                    
+                    <div class="step" id="1">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 1 %}">1</a>
+                        </span>
+                        <span>Product</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+
+                    <div class="step" id="2">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 2 %}">2</a>
+                        </span>
+                        <span>Main Cover</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step current" id="3">
+                        <span>3</span>
+                        <span>Optional</span>
+                    </div>
+                    
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="4">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 4 %}">4</a>
+                        </span>
+                        <span>Compare Cover</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'phis:steps_post' %}">
+                {% csrf_token %}
+                <div class="row justify-content-center">
+                    <div class="col-xl-12 col-lg-8 col-sm-10">
+                        <div class="card checkout-shipping-form px-30 pt-2 pb-30 border-color">
+                            <div class="card-header border-bottom-0 align-content-start pb-sm-0 pb-1 px-0">
+                                <h4 class="fw-500">3. Please select funds</h4>
+                            </div>
+                            <div class="card-body px-0 pb-0">
+    
+                                {% include 'phis/components/section3/optional.html' %}   
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="r-flex pt-15 justify-content-md-end justify-content-center">
+                                            <a href="{% url 'phis:steps_get' 2 %}" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Back<i class="ms-10 me-0 las la-arrow-left"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="d-flex pt-15 justify-content-md-end justify-content-center">
+                                            <button name="jumpstep4" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Next<i class="ms-10 me-0 las la-arrow-right"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+            </form> 
+
+        </div>
+    </div>
+
+{% elif progress == 4 %}
+    
+    <div class="row justify-content-center">
+        <div class="col-xl-8">
+
+            <div class="checkout-progress-indicator content-center">
+                <div class="checkout-progress">
+
+                    <div class="step" id="1">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 1 %}">1</a>
+                        </span>
+                        <span>Product</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="2">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 2 %}">2</a>
+                        </span>
+                        <span>Main Cover</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+
+                    <div class="step" id="3">
+                        <span>
+                            <a href="{% url 'phis:steps_get' 3 %}">3</a>
+                        </span>
+                        <span>Optional</span>
+                    </div>
+
+                    <div class="current"><img src="{% static 'img/svg/checkout.svg' %}" alt="img" class="svg"></div>
+                    
+                    <div class="step current" id="4">
+                        <span>4</span>
+                        <span>Compare Cover</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'phis:steps_post' %}">
+                {% csrf_token %}
+                <div class="row justify-content-center">
+                    <div class="col-xl-12 col-lg-8 col-sm-10">
+                        <div class="card checkout-shipping-form px-30 pt-2 pb-30 border-color">
+                            <div class="card-header border-bottom-0 align-content-start pb-sm-0 pb-1 px-0">
+                                <h4 class="fw-500">4. Please select second funds</h4>
+                            </div>
+                            <div class="card-body px-0 pb-0">
+
+                                {% include 'phis/components/section2/companies.html' %}
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="r-flex pt-15 justify-content-md-end justify-content-center">
+                                            <a href="{% url 'phis:steps_get' 3 %}" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Back<i class="ms-10 me-0 las la-arrow-left"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="d-flex pt-15 justify-content-md-end justify-content-center">
+                                            <button name="jumpstep5" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Next<i class="ms-10 me-0 las la-arrow-right"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+    
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+            </form> 
+
+        </div>
+    </div>
+
+{% elif progress == 5 %}
+
+    <div class="row justify-content-center">
+        <div class="col-xl-8">
+
+            <form method="post" action="{% url 'phis:report' %}">
+                {% csrf_token %}
+                <div class="row justify-content-center">
+                    <div class="col-xl-12 col-lg-8 col-sm-10">
+                        <div class="card checkout-shipping-form px-30 pt-2 pb-30 border-color">
+                            <div class="card-header border-bottom-0 align-content-start pb-sm-0 pb-1 px-0">
+                                <h4 class="fw-500">Please select maximum four covers</h4>
+                            </div>
+                            <div class="card-body px-0 pb-0">
+
+                                {% include 'phis/components/section5/options.html' %}
+
+                                <div class="row">
+                                    <div class="col">
+                                        <div name="jumpstep4" class="r-flex pt-15 justify-content-md-end justify-content-center">
+                                            <a href="{% url 'phis:steps_get' 5 %}" name="jumpstep4" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Back<i class="ms-10 me-0 las la-arrow-left"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="d-flex pt-15 justify-content-md-end justify-content-center">
+                                            <button name="jumpstep6" class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                                                Next<i class="ms-10 me-0 las la-arrow-right"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form> 
+
+        </div>
+    </div>
+
+{% endif %} 
+
+
+
+
+
+
+
+
+

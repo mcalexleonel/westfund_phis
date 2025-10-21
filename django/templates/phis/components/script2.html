@@ -1,0 +1,49 @@
+
+<!-- handle click on map  -->
+
+<script>
+
+    let addressList = [
+            [-26.8210922667, 134.2209316333, "Ninja Dash Title"],
+            [-26.8210819833, 134.2213903167, "Ninja Dash Title"],
+            [-26.8210881833, 134.2215004833, "Ninja Dash Title"],
+            [-26.8211946833, 134.2213655333, "Ninja Dash Title"],
+            [-26.8209458667, 134.2214051333, "Ninja Dash Title"],
+            [-26.8208292333, 134.2214374833, "Ninja Dash Title"],
+            [-26.8325816, 134.2238798667, "Ninja Dash Title"],
+            [-26.8315855167, 134.2279767, "Ninja Dash Title"],
+            [-26.8096336833, 134.2223743833, "Ninja Dash Title"],
+            [-26.80970685, 134.2221815833, "Ninja Dash Title"],
+            [-26.8102146667, 134.2211562833, "Ninja Dash Title"],
+            [-26.8088037167, 134.2242227, "Ninja Dash Title"],
+            [-26.8112330167, 134.2193425667, "Ninja Dash Title"],
+            [-26.8116368667, 134.2193005167, "Ninja Dash Title"],
+            [-26.80812645, 134.2255449333, "Ninja Dash Title"],
+            [-26.8080231333, 134.2286383167, "Ninja Dash Title"],
+            [-26.8089538667, 134.2222222333, "Ninja Dash Title"],
+            [-26.8080905833, 134.2275400667, "Ninja Dash Title"]
+        ]
+    
+    let d = L.map('map-australia').setView([-26.202779, 134.417269], 4);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(d);
+    
+    var markers = L.markerClusterGroup();
+
+    for (var i = 0; i < addressList.length; i++) {
+        var a = addressList[i];
+        var title = a[2];
+        var marker = L.marker(new L.LatLng(a[0], a[1]), {
+            title: title
+        });
+        marker.bindPopup(title);
+        markers.addLayer(marker);
+    }
+
+    d.addLayer(markers);
+
+
+</script>

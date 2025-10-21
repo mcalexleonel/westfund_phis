@@ -1,0 +1,141 @@
+{% load static %}
+
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr class="userDatatable-header">
+                    
+                    <th>
+                        <div class="d-flex align-items-center">
+                            <div class="custom-checkbox  check-all">
+                                <input class="checkbox" type="checkbox" id="all">
+                                <label for="all">
+                                    <span class="ms-20 userDatatable-title">Company Name</span>
+                                </label>
+                            </div>
+                        </div>
+                    </th>
+
+                    <th>
+                        <div class="userDatatable-title">
+                            Price
+                        </div>
+                    </th>
+                    
+                    <th>
+                        <div class="userDatatable-title">
+                            Website Link
+                        </div>
+                    </th>
+
+                </tr>
+            </thead>
+            <tbody>
+                {% if num_items == 0 %}
+                    <tr>
+                        <td colspan="3"><p class="text-center">No Company Found !</p></td>
+                    </tr>
+                {% else %}
+                    {% for product in hosp_paginator.page_obj %}
+                        <tr>
+                            
+                            <td>
+                                <div class="d-flex">
+                                    <div class="userDatatable__imgWrapper d-flex align-items-center">
+                                        <div class="checkbox-group-wrapper">
+                                            <div class="checkbox-group d-flex">
+                                                <div class="checkbox-theme-default custom-checkbox checkbox-group__single d-flex">
+                                                    {% if product.productitemid  in  lst_productitem %}
+                                                        <input class="checkbox" type="checkbox" id="{{ product.productitemid }}" name="lst-productitem" value="{{ product.productitemid }}" checked>
+                                                    {% else %}
+                                                        <input class="checkbox" type="checkbox" id="{{ product.productitemid }}" name="lst-productitem" value="{{ product.productitemid }}">
+                                                    {% endif %} 
+                                                    <label for="{{ product.productitemid }}"></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="userDatatable-content">
+                                        {{ product.name }}
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="userDatatable-content">
+                                    $ {{ product.premiumnorebate }}
+                                </div>
+                            </td>
+                            
+                            <td>
+                                {%if product.availableurl == 'Link Available' %} 
+                                    <a href="{{ product.producturl }}" target="_blank">{{ product.availableurl }}</a>
+                                {% else %}
+                                    <a href="{{ product.website }}" target="_blank">{{ product.availableurl }}</a>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+                    {% endfor %}
+                {% endif %}   
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center mt-30">
+        
+        <div class="pagination-total-text">{{hosp_paginator.page_state}} of {{hosp_paginator.num_items}} pages</div>
+        <nav class="dm-page ">
+            <ul class="dm-pagination d-flex">
+                <li class="dm-pagination__item">
+
+                    {%if hosp_paginator.page_obj.has_previous %} 
+                        <a href="?page_hosp={{hosp_paginator.page_obj.previous_page_number}}&step={{ progress }}" class="dm-pagination__link pagination-control"><span class="la la-angle-left"></span></a>
+                    {% else %}
+                        <a href="#" class="dm-pagination__link pagination-control"><span class="la la-angle-left"></span></a>
+                    {% endif %}
+
+                    {%if hosp_paginator.right_set %} 
+                        <a href="?page_hosp={{ hosp_paginator.min_page }}&step={{ progress }}" class="dm-pagination__link pagination-control"><span class="page-number">...</span></a>
+                    {% endif %}
+
+                    {% for page in hosp_paginator.page_range %}
+
+                        {%if page ==  hosp_paginator.page_obj.number%} 
+                            <a href="?page_hosp={{ page }}&step={{ progress }}" class="dm-pagination__link active"><span class="page-number">{{ page }}</span></a>
+                        {% else %}
+                            <a href="?page_hosp={{ page }}&step={{ progress }}" class="dm-pagination__link"><span class="page-number">{{ page }}</span></a>
+                        {% endif %}
+
+                    {% endfor %}
+
+                    {%if hosp_paginator.left_set %} 
+                        <a href="?page_hosp={{ hosp_paginator.max_page }}&step={{ progress }}" class="dm-pagination__link pagination-control"><span class="page-number">...</span></a>
+                    {% endif %}
+
+                    {%if hosp_paginator.page_obj.has_next %} 
+                        <a href="?page_hosp={{hosp_paginator.page_obj.next_page_number}}&step={{ progress }}" class="dm-pagination__link pagination-control"><span class="la la-angle-right"></span></a>
+                    {% else %}
+                        <a href="#" class="dm-pagination__link pagination-control"><span class="la la-angle-right"></span></a>
+                    {% endif %}
+
+
+                    <a href="#" class="dm-pagination__option">
+                    </a>
+                </li>
+
+                <li class="dm-pagination__item">
+                    <div class="paging-option">
+                        <select name="page-number" class="page-selection">
+                            <option value="10">10/page</option>
+                            <option value="20">20/page</option>
+                            <option value="50">50/page</option>
+                        </select>
+                    </div>
+                </li>
+
+
+            </ul>
+        </nav>
+    </div>
+

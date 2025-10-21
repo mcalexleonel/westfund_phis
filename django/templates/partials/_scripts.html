@@ -1,0 +1,304 @@
+{% load static %}
+
+<script src="{% static 'js/plugins/jquery/jquery-3.5.1.min.js' %}"></script>
+<script src="{% static 'js/plugins/jquery/jquery-ui.js' %}"></script>
+<script src="{% static 'js/plugins/bootstrap/popper.js' %}"></script>
+<script src="{% static 'js/plugins/bootstrap/bootstrap.min.js' %}"></script>
+<script src="{% static 'js/plugins/moment/moment.min.js' %}"></script>
+<script src="{% static 'js/plugins/accordion.js' %}"></script>
+<script src="{% static 'js/plugins/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/plugins/autoComplete.js' %}"></script>
+<script src="{% static 'js/plugins/Chart.min.js' %}"></script>
+<script src="{% static 'js/plugins/daterangepicker.js' %}"></script>
+<script src="{% static 'js/plugins/drawer.js' %}"></script>
+<script src="{% static 'js/plugins/dynamicBadge.js' %}"></script>
+<script src="{% static 'js/plugins/dynamicCheckbox.js' %}"></script>
+<script src="{% static 'js/plugins/footable.min.js' %}"></script>
+<script src="{% static 'js/plugins/fullcalendar@5.2.0.js' %}"></script>
+<script src="{% static 'js/plugins/google-chart.js' %}"></script>
+<script src="{% static 'js/plugins/jquery-jvectormap-2.0.5.min.js' %}"></script>
+<script src="{% static 'js/plugins/jquery-jvectormap-world-mill-en.js' %}"></script>
+<script src="{% static 'js/plugins/jquery.countdown.min.js' %}"></script>
+<script src="{% static 'js/plugins/jquery.filterizr.min.js' %}"></script>
+<script src="{% static 'js/plugins/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'js/plugins/jquery.peity.min.js' %}"></script>
+<script src="{% static 'js/plugins/jquery.star-rating-svg.min.js' %}"></script>
+<script src="{% static 'js/plugins/leaflet.js' %}"></script>
+<script src="{% static 'js/plugins/leaflet.markercluster.js' %}"></script>
+<script src="{% static 'js/plugins/loader.js' %}"></script>
+<script src="{% static 'js/plugins/message.js' %}"></script>
+<script src="{% static 'js/plugins/moment.js' %}"></script>
+<script src="{% static 'js/plugins/muuri.min.js' %}"></script>
+<script src="{% static 'js/plugins/notification.js' %}"></script>
+<script src="{% static 'js/plugins/popover.js' %}"></script>
+<script src="{% static 'js/plugins/select2.full.min.js' %}"></script>
+<script src="{% static 'js/plugins/slick.min.js' %}"></script>
+<script src="{% static 'js/plugins/trumbowyg.min.js' %}"></script>
+<script src="{% static 'js/plugins/wickedpicker.min.js' %}"></script>
+
+<script src="{% static 'js/custom/apexmain.js' %}"></script>
+<script src="{% static 'js/custom/charts.js' %}"></script>
+<script src="{% static 'js/custom/drag-drop.js' %}"></script>
+<script src="{% static 'js/custom/footable.js' %}"></script>
+<script src="{% static 'js/custom/full-calendar.js' %}"></script>
+<script src="{% static 'js/custom/googlemap-init.js' %}"></script>
+<script src="{% static 'js/custom/icon-loader.js' %}"></script>
+<script src="{% static 'js/custom/jvectormap-init.js' %}"></script>
+<script src="{% static 'js/custom/leaflet-init.js' %}"></script>
+<script src="{% static 'js/custom/main.js' %}"></script>
+
+
+<script>
+
+    var map = L.map('map').setView([-26.202779, 134.417269], 4);
+    var marker = L.marker([0, 0]).addTo(map);
+    var ScanButton = document.getElementById("Scan");
+    var PredictButton = document.getElementById("Predict");
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(map);
+
+    map.on('click',(event) => {
+
+      let vlat = event.latlng.lat
+      let vlng = event.latlng.lng
+
+      updatesmap(vlat, vlng);
+
+      fetch(`/ClickMap?Latitude=${vlat}&Longitude=${vlng}`);
+
+    })
+
+    ScanButton.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      let vAddress1 = document.getElementById("Address1").value
+      let vAddress2 = document.getElementById("Address2").value
+      let vSuburb = document.getElementById("Suburb").value
+      let vState = document.getElementById("State").value
+      let vPostcode = document.getElementById("Postcode").value
+
+      
+      fetch(`/ScanAddress?Address1=${vAddress1}&Address2=${vAddress2}&Suburb=${vSuburb}&State=${vState}&Postcode=${vPostcode}`).then(response =>response.json()).then(result => {
+        let vlat = result.latitude
+        let vlng = result.longitude
+
+        updatesmap(vlat, vlng);
+
+      });    
+
+    });
+ 
+    PredictButton.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      let vAge = document.getElementById("Age").value
+      let vTransfer = document.getElementById("Transfer").value
+      let vMedicare = document.getElementById("Medicare").value
+      let vGender = document.getElementById("Gender").value
+
+      let vInsurance = document.getElementById("Insurance").value
+      let vCategory = document.getElementById("Category").value
+      let vFamilyStatus = document.getElementById("FamilyStatus").value
+      let vBilling = document.getElementById("Billing").value
+      let vDependants = document.getElementById("Dependants").value
+      
+      let vlongitude = marker.getLatLng().lng
+      let vlatitude = marker.getLatLng().lat
+
+      
+      fetch(`/PredictModel?Age=${vAge}&Transfer=${vTransfer}&Medicare=${vMedicare}&Gender=${vGender}&Insurance=${vInsurance}&Category=${vCategory}&FamilyStatus=${vFamilyStatus}&Billing=${vBilling}&Dependants=${vDependants}&Latitude=${vlatitude}&Longitude=${vlongitude}`);    
+
+      // fetch(`/PredictModel?Age=${vAge}&Transfer=${vTransfer}&Medicare=${vMedicare}&Gender=${vGender}&Insurance=${vInsurance}&Category=${vCategory}&FamilyStatus=${vFamilyStatus}&Billing=${vBilling}&Dependants=${vDependants}`)
+      //   .then(response =>response.json()).then(result => {
+      //   let vlat = '0'
+      //   let vlng = '0'
+
+      updatesmap(vlat, vlng);
+
+      // });    
+
+    });
+
+    function updatesmap(vlat, vlng) {
+      if(vlat== '0')
+      {
+        map.removeLayer(marker);
+        marker = L.marker(['0' ,'0']).addTo(map)
+
+        alert("Address fields can't recognize!");
+      }
+      else
+      {
+
+        map.removeLayer(marker);
+        marker = L.marker([vlat ,vlng]).addTo(map)
+
+      }
+    }
+
+
+</script>
+
+<script>
+
+  var map = L.map('map-australia').setView([-26.202779, 134.417269], 4);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+
+  var addressList = [
+          [-26.8210922667, 134.2209316333, "Ninja Dash Title"],
+          [-26.8210819833, 134.2213903167, "Ninja Dash Title"],
+          [-26.8210881833, 134.2215004833, "Ninja Dash Title"],
+          [-26.8211946833, 134.2213655333, "Ninja Dash Title"],
+          [-26.8209458667, 134.2214051333, "Ninja Dash Title"],
+          [-26.8208292333, 134.2214374833, "Ninja Dash Title"],
+          [-26.8325816, 134.2238798667, "Ninja Dash Title"],
+          [-26.8315855167, 134.2279767, "Ninja Dash Title"],
+          [-26.8096336833, 134.2223743833, "Ninja Dash Title"],
+          [-26.80970685, 134.2221815833, "Ninja Dash Title"],
+          [-26.8102146667, 134.2211562833, "Ninja Dash Title"],
+          [-26.8088037167, 134.2242227, "Ninja Dash Title"],
+          [-26.8112330167, 134.2193425667, "Ninja Dash Title"],
+          [-26.8116368667, 134.2193005167, "Ninja Dash Title"],
+          [-26.80812645, 134.2255449333, "Ninja Dash Title"],
+          [-26.8080231333, 134.2286383167, "Ninja Dash Title"],
+          [-26.8089538667, 134.2222222333, "Ninja Dash Title"],
+          [-26.8080905833, 134.2275400667, "Ninja Dash Title"]
+      ]
+
+  var markers = L.markerClusterGroup();
+
+  for (var i = 0; i < addressList.length; i++) {
+      var a = addressList[i];
+      var title = a[2];
+      var marker = L.marker(new L.LatLng(a[0], a[1]), {
+          title: title
+      });
+      marker.bindPopup(title);
+      markers.addLayer(marker);
+  }
+
+  map.addLayer(markers);
+
+
+</script>
+
+<script>
+
+  const aaaa = document.getElementById("map-aus");
+
+  $(aaaa).vectorMap({
+    map: "world_mill_en",
+    backgroundColor: "transparent",
+    normalizeFunction: "polynomial",
+    hoverOpacity: 0.8,
+    regionStyle: {
+      initial: { fill: "var(--gridLines_color)" },
+      hover: {fill: "var(--color-primary)","fill-opacity": 1,},
+    },
+    markerStyle: {
+      initial: {fill: "rgba(var(--color-primary-rgba), .15)",stroke: "var(--color-primary)","stroke-width": 4,},
+    },
+    markers: [
+      { latLng: [-4.61, 55.45], name: "Seychelles" },
+      { latLng: [42.5, 1.51], name: "Andorra" },
+      { latLng: [14.01, -60.98], name: "Saint Lucia" },
+      { latLng: [1.3, 103.8], name: "Singapore" },
+      { latLng: [0.33, 6.73], name: "SÃƒÂ£o TomÃƒÂ© and PrÃƒÂ­ncipe" },
+    ],
+    series: {
+      regions: [
+        {
+          scale: ["#C8EEFF", "#0071A4"],
+        },
+      ],
+    },
+  });
+
+  var addressList = [
+          [-26.8210922667, 134.2209316333, "Ninja Dash Title"],
+          [-26.8210819833, 134.2213903167, "Ninja Dash Title"],
+          [-26.8210881833, 134.2215004833, "Ninja Dash Title"],
+          [-26.8211946833, 134.2213655333, "Ninja Dash Title"],
+          [-26.8209458667, 134.2214051333, "Ninja Dash Title"],
+          [-26.8208292333, 134.2214374833, "Ninja Dash Title"],
+          [-26.8325816, 134.2238798667, "Ninja Dash Title"],
+          [-26.8315855167, 134.2279767, "Ninja Dash Title"],
+          [-26.8096336833, 134.2223743833, "Ninja Dash Title"],
+          [-26.80970685, 134.2221815833, "Ninja Dash Title"],
+          [-26.8102146667, 134.2211562833, "Ninja Dash Title"],
+          [-26.8088037167, 134.2242227, "Ninja Dash Title"],
+          [-26.8112330167, 134.2193425667, "Ninja Dash Title"],
+          [-26.8116368667, 134.2193005167, "Ninja Dash Title"],
+          [-26.80812645, 134.2255449333, "Ninja Dash Title"],
+          [-26.8080231333, 134.2286383167, "Ninja Dash Title"],
+          [-26.8089538667, 134.2222222333, "Ninja Dash Title"],
+          [-26.8080905833, 134.2275400667, "Ninja Dash Title"]
+      ]
+
+  var markers = L.markerClusterGroup();
+
+  for (var i = 0; i < addressList.length; i++) {
+      var a = addressList[i];
+      var title = a[2];
+      var marker = L.marker(new L.LatLng(a[0], a[1]), {
+          title: title
+      });
+      marker.bindPopup(title);
+      markers.addLayer(marker);
+  }
+
+  map.addLayer(markers);
+
+
+</script>
+
+<script>
+
+    const worldMap = document.getElementById("map2");
+
+    if (worldMap) {
+    $(worldMap).vectorMap({
+        map: "world_mill_en",
+        backgroundColor: "transparent",
+        normalizeFunction: "polynomial",
+        hoverOpacity: 0.8,
+        regionStyle: { initial: { fill: "var(--gridLines_color)" } },
+        markerStyle: {
+        initial: {
+            fill: "rgba(var(--color-primary-rgba), .15)",
+            stroke: "var(--color-primary)",
+            "stroke-width": 4,
+        },
+        },
+        markers: [
+        { latLng: [47.14, 9.52], name: "Liechtenstein" },
+        { latLng: [3.2, 73.22], name: "Maldives" },
+        { latLng: [-4.61, 55.45], name: "Seychelles" },
+        { latLng: [42.5, 1.51], name: "Andorra" },
+        { latLng: [14.01, -60.98], name: "Saint Lucia" },
+        { latLng: [1.3, 103.8], name: "Singapore" },
+        { latLng: [0.33, 6.73], name: "SÃƒÂ£o TomÃƒÂ© and PrÃƒÂ­ncipe" },
+        ],
+        series: {
+        regions: [
+            {
+            scale: ["#C8EEFF", "#0071A4"],
+            },
+        ],
+        },
+    });
+    }
+
+</script>
+
+
+
+

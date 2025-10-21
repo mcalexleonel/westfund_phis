@@ -1,0 +1,106 @@
+
+{% load static %}
+
+
+    <div class="card">
+
+        <div class="card-body p-0">
+
+            <div class="table4 table5 p-25" >
+
+                {% if filters.product == 'Hospital' %}
+
+                    {% include 'phis/components/section2/head.html' %}
+
+                    {% include 'phis/components/section2/cover_hosp.html' %}
+
+                {% elif filters.product == 'GeneralHealth' %}
+
+                    {% include 'phis/components/section2/head.html' %}
+
+                    {% include 'phis/components/section2/cover_extr.html' %}
+
+                {% else %}
+
+                    {% include 'phis/components/section2/head.html' %}
+
+                    <div class="container-fluid">
+
+                        <div class="col-lg-12">
+                    
+                            <div class="card card-default card-md mb-4">
+                                <div class="card-body">
+                                    <div class="dm-collapse dm-collapse-custom">
+                        
+                                        <div class="dm-collapse-item">
+                        
+                                            <div class="dm-collapse-item__header">
+                                                <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-n-1" aria-expanded="false">
+                                                    <i class="la la-angle-down"></i>
+                                                    <h6>Combined</h6>
+                                                </a>
+                                            </div>
+                        
+                                            <div id="collapse-body-n-1" class="collapse dm-collapse-item__body ">
+                                
+                                                {% include 'phis/components/section2/cover_comb.html' %}
+                                 
+                                            </div>
+                        
+                                        </div>
+                        
+
+                                        <div class="dm-collapse-item">
+                        
+                                            <div class="dm-collapse-item__header">
+                                                <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-n-3" aria-expanded="false">
+                                                <i class="la la-angle-down"></i>
+                                                <h6>Hospital</h6>
+                                                </a>
+                                            </div>
+                        
+                                            <div id="collapse-body-n-3" class="collapse dm-collapse-item__body ">
+                                
+                                                {% include 'phis/components/section2/cover_hosp.html' %}
+
+                                            </div>
+                                        
+                                        </div>
+                        
+                        
+                                        <div class="dm-collapse-item">
+                        
+                                            <div class="dm-collapse-item__header">
+                                                <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-n-2" aria-expanded="false">
+                                                <i class="la la-angle-down"></i>
+                                                <h6>General</h6>
+                                                </a>
+                                            </div>
+                        
+                                            <div id="collapse-body-n-2" class="collapse dm-collapse-item__body ">
+                                
+                                                {% include 'phis/components/section2/cover_extr.html' %}
+
+                                            </div>
+                    
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                {% endif %} 
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+

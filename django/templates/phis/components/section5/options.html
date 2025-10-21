@@ -1,0 +1,233 @@
+
+{% load static %}
+
+<div class="row">
+
+    {% if num_companies >= 3 %}
+
+        {% for company in companies_group %}
+            <div class="col-lg-4">
+
+                <div class="card">
+                
+                    <div class="card-body p-0">
+            
+                        <div class="card-header color-dark fw-500">
+                            {{company.fundName}}
+                        </div>
+            
+                        <div class="table4 table5 p-25">
+                            
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr class="userDatatable-header">
+                                            
+                                            <th>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="custom-checkbox  check-all">
+                                                        <input class="checkbox" type="checkbox" id="check-4">
+                                                        <label for="check-4">
+                                                            <span class="ms-20 userDatatable-title">Covers name</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </th>
+            
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+            
+                                        {% for cover in company.covers %}
+
+                                            <tr>
+                
+                                                <td>
+                                                    <div class="d-flex">
+                                                        <div class="userDatatable__imgWrapper d-flex align-items-center">
+                                                            <div class="checkbox-group-wrapper">
+                                                                <div class="checkbox-group d-flex">
+                                                                    <div class="checkbox-theme-default custom-checkbox checkbox-group__single d-flex">
+                                                                        <input class="checkbox" type="checkbox" id="{{ cover.productItem }}" name="lst-productitem" value="{{ cover.productItem }}" >
+                                                                        <label for="{{ cover.productItem }}"></label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="userDatatable-content">
+                                                            {{ cover.productName }}
+                                                        </div>
+                                                    </div>
+                                                </td>
+                
+                                            </tr>
+
+                                        {% endfor %}
+
+        
+                                    </tbody>
+                                </table>
+                            </div>
+            
+            
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        {% endfor %}
+
+    {% elif num_companies == 2 %}
+        {% for company in companies_group %}
+            <div class="col-lg-6">
+
+                <div class="card">
+                
+                    <div class="card-body p-0">
+            
+                        <div class="card-header color-dark fw-500">
+                            {{company.fundName}}
+                        </div>
+            
+                        <div class="table4 table5 p-25">
+                            
+                            <div class="table-responsive">
+                                
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr class="userDatatable-header">
+                                            
+                                            <th>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="custom-checkbox  check-all">
+                                                        <input class="checkbox" type="checkbox" id="{{company.fundItem}}">
+                                                        <label for="{{company.fundItem}}">
+                                                            <span class="ms-20 userDatatable-title">Covers name</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </th>
+            
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+            
+                                        {% for cover in company.covers %}
+
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex">
+                                                        <div class="userDatatable__imgWrapper d-flex align-items-center">
+                                                            <div class="checkbox-group-wrapper">
+                                                                <div class="checkbox-group d-flex">
+                                                                    <div class="checkbox-theme-default custom-checkbox checkbox-group__single d-flex">
+                                                                        <input class="checkbox" type="checkbox" id="{{ cover.productItem }}" name="lst-productitem" value="{{ cover.productItem }}" >
+                                                                        <label for="{{ cover.productItem }}"></label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="userDatatable-content">
+                                                            {{ cover.productName }} -- ${{ cover.premiumNoRebate }}
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+                                </table>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        {% endfor %}
+    {% elif num_companies == 1 %}
+        {% for company in companies_group %}
+            <div class="col-lg-12">
+
+                <div class="card">
+                
+                    <div class="card-body p-0">
+            
+                        <div class="card-header color-dark fw-500">
+                            {{company.fundName}}
+                        </div>
+            
+                        <div class="table4 table5 p-25">
+                            
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr class="userDatatable-header">
+                                            
+                                            <th>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="custom-checkbox  check-all">
+                                                        <input class="checkbox" type="checkbox" id="check-4">
+                                                        <label for="check-4">
+                                                            <span class="ms-20 userDatatable-title">Covers name</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </th>
+            
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+            
+                                        {% for cover in company.covers %}
+
+                                            <tr>
+                
+                                                <td>
+                                                    <div class="d-flex">
+                                                        <div class="userDatatable__imgWrapper d-flex align-items-center">
+                                                            <div class="checkbox-group-wrapper">
+                                                                <div class="checkbox-group d-flex">
+                                                                    <div class="checkbox-theme-default custom-checkbox checkbox-group__single d-flex">
+                                                                        <input class="checkbox" type="checkbox" id="{{ cover.productItem }}" name="lst-productitem" value="{{ cover.productItem }}" >
+                                                                        <label for="{{ cover.productItem }}"></label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="userDatatable-content">
+                                                            {{ cover.productName }} -- ${{ cover.premiumNoRebate }}
+                                                        </div>
+                                                    </div>
+                                                </td>
+                
+                                            </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+                                </table>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        {% endfor %}
+    {% else %}
+        <tr>
+            <td colspan="3"><p class="text-center">No Cover Found !</p></td>
+        </tr>
+    {% endif %} 
+
+    
+</div>
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Head -->
+{% include 'home/partials/head.html' %}
+
+<body>
+
+  <!-- ======= Header ======= -->
+  {% include 'home/partials/header.html' %}
+
+
+  {% block content %}
+
+
+
+  {% endblock %}
+
+  
+  <!-- ======= Footer ======= -->
+  {% include 'home/partials/footer.html' %}
+
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Head -->
+  {% include 'home/partials/scripts.html' %}
+
+</body>
+
+</html>

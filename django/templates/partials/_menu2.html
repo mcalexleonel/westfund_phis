@@ -1,0 +1,103 @@
+{% load i18n %}
+{% load static %}
+{% with request.resolver_match.url_name as path_name %}
+<div class="sidebar__menu-group">
+    <ul class="sidebar_nav">
+
+        <li class="has-child {% if '/application/social/' in request.path %}open{% endif %}">
+            <a href="#" class="{% if '/application/social/' in request.path %}active{% endif %}">
+                <span class="nav-icon uil uil-apps"></span>
+                <span class="menu-text">{% translate "profile" %}</span>
+                <span class="toggle-icon"></span>
+            </a>
+            <ul>
+                <li class="nav-item">
+                    <a href="{% url 'user:profile' %}" class="{% if path_name == 'profile' %}active{% endif %}">{% translate "social-profile" %}</a>
+                </li>
+                <li>
+                    <a href="{% url 'user:profile_settings' %}" class="{% if path_name == 'profile_settings' %}active{% endif %}">{% translate "social-profile-setting" %}</a>
+                </li>
+            </ul>
+        </li>
+
+        
+        <li class="menu-title mt-30">
+            <span>Applications</span>
+        </li>
+
+        <li class="has-child {% if '/application/table/' in request.path %}open{% endif %}">
+            <a href="#" class="{% if '/application/table/' in request.path %}active{% endif %}">
+                <span class="nav-icon uil uil-books"></span>
+                <span class="menu-text">Audit Reports</span>
+                <span class="toggle-icon"></span>
+            </a>
+            <ul>
+                <li>
+                    <a href="{% url 'audit:dashboard1' %}" class="{% if path_name == 'dashboard1' %}active{% endif %}">dashboard1</a>
+                </li>
+                <li>
+                    <a href="{% url 'audit:dashboard2' %}" class="{% if path_name == 'dashboard2' %}active{% endif %}">dashboard2</a>
+                </li>
+                <li>
+                    <a href="{% url 'audit:dashboard3' %}" class="{% if path_name == 'dashboard3' %}active{% endif %}">dashboard3</a>
+                </li>
+            </ul>
+        </li>
+
+
+        <li class="has-child {% if '/phis/' in request.path %}open{% endif %}">
+            <a href="#" class="{% if '/phis/' in request.path %}active{% endif %}">
+                <span class="nav-icon uil uil-search"></span>
+                <span class="menu-text">PHIS</span>
+                <span class="toggle-icon"></span>
+            </a>
+            <ul>
+                <li>
+                    <a class="{% if path_name == 'phis_app' %}active{% endif %}" href="{% url 'phis:phis_app' %}">App</a>
+                </li>
+                <li>
+                    <a class="{% if path_name == 'job_apply' %}active{% endif %}" href="{% url 'phis:phis_app' %}">FAQ</a>
+                </li>
+            </ul>
+        </li>
+
+
+
+        <li class="menu-title mt-30">
+            <span>ADMIN</span>
+        </li>
+
+        <li class="has-child {% if '/document/' in request.path %}open{% endif %}">
+            <a href="#" class="{% if '/document/' in request.path %}active{% endif %}">
+                <span class="nav-icon uil uil-database"></span>
+                <span class="menu-text">Documents</span>
+                <span class="toggle-icon"></span>
+            </a>
+            <ul>
+                <li>
+                    <a class="{% if path_name == 'document_list' %}active{% endif %}" href="{% url 'document:document_list' %}">{% translate "customer-view-all" %}</a>
+                </li>
+                <li>
+                    <a class="{% if path_name == 'new_document' %}active{% endif %}" href="{% url 'document:new_document' %}">{% translate "customer-add-new" %}</a>
+                </li>
+            </ul>
+        </li>
+
+
+        
+
+
+        {% if path_name == 'demo_five' %}
+            <div class="card sidebar__feature shadow-none bg-transparent border-0 py-sm-50 px-sm-35 text-center">
+                <div class="px-15 mb-sm-35 mb-20">
+                    <img src="{% static 'img/sidebar-feature.png' %}" alt="book">
+                </div>
+                <h3>Get More Feature by Upgrading</h3>
+                <button type="button" class="btn btn-primary inline-flex mt-sm-35 mt-20">
+                    Go Premium
+                </button>
+            </div>
+        {% endif %}
+    </ul>
+</div>
+{% endwith %}

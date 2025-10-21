@@ -1,0 +1,1719 @@
+{% extends 'layout/app.html' %}
+
+{% block title %} PHIS report {% endblock %}
+
+{% load i18n %}
+
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="shop-breadcrumb">
+                <div class="breadcrumb-main">
+                    <h4 class="text-capitalize breadcrumb-title">PHIS report</h4>
+                    <div class="breadcrumb-action justify-content-center flex-wrap">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="{% url 'phis:phis_app' %}"><i class="las la-home"></i>Home</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">PHIS report</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="payment-invoice global-shadow radius-xl w-100 mb-30">
+                <div class="payment-invoice__body">
+
+                    <div class="row justify-content-around">
+
+                        {% for company in companies_qs %}
+        
+                            <div class="col-lg-3">
+
+                                <div class="payment-invoice-address  d-flex justify-content-sm-between">
+                                    <div class="payment-invoice-logo">
+                                        <a href="index.html"><img class="svg dark" src="#" alt=""></a>
+                                    </div>
+                                    <div class="payment-invoice-address__area">
+                                        <address>{{company.fundname}}<br>{{company.address_town}}, Australia<br> {{company.website}}</address>
+                                    </div>
+                                </div><!-- End: .payment-invoice-address -->        
+                        
+                            </div>
+                        {% endfor %}
+    
+                    </div>
+
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container-fluid">
+
+    <div class="col-lg-12">
+
+        <div class="card card-default card-md mb-4">
+
+        <div class="card-body">
+
+            <div class="dm-collapse dm-collapse-custom">
+
+                <div class="dm-collapse-item">
+
+                    <div class="dm-collapse-item__header">
+                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-n-1" aria-expanded="false">
+                            <i class="la la-angle-down"></i>
+                            <h6>Policy Summary</h6>
+                        </a>
+                    </div>
+
+                    <div id="collapse-body-n-1" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-1a" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Policy</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-1a" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in main_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                            <tr>
+                                                                <td>
+                                                                    <div class="userDatatable-content">
+                                                                        Url Link
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                
+                                                                </td>
+
+
+                                                                {% for linkurl in list_url %}
+                                                                    <td>
+                                                                        <a href="{{ linkurl.link }}" target="_blank" class="userDatatable-content">
+                                                                            {{linkurl.availableurl}}
+                                                                        <a>
+                                                                    </td>
+                                                                {% endfor %}
+
+                                                            </tr>
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-1" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-2a" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Who Is Cover</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-2a" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in whoiscover_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-1" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-3a" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Cover Type</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-3a" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in Covertype_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-1" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-4a" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Excesses</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-4a" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in Excesses_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-1" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-5a" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Copayments</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-5a" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in Copayments_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-1" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-6a" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Addons</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-6a" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in Addons_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                {% if filters.product != 'GeneralHealth' %}
+
+                    <div class="dm-collapse-item">
+
+                        <div class="dm-collapse-item__header">
+                            <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-n-2" aria-expanded="false">
+                            <i class="la la-angle-down"></i>
+                            <h6>Details of Hospital Cover</h6>
+                            </a>
+                        </div>
+
+                        <div id="collapse-body-n-2" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-1b" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>HospitalCover Summary</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-1b" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in Hospitalcover_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-2" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-2b" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>HospitalCover MedicalServices</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-2b" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in Medicalservices_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-2" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-3b" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>HospitalCover WaitingPeriods</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-3b" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in Waitingperiods_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-2" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-4b" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>Other Product Features</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-4b" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            otherproductfeatures
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+
+
+                                                                    {% for productfeature in list_productfeatures %}
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{productfeature.otherproductfeatures}}
+                                                                            <div>
+                                                                        </td>
+                                                                    {% endfor %}
+
+                                                                </tr>
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                {% endif %} 
+
+
+                {% if filters.product != 'Hospital' %}
+
+                    <div class="dm-collapse-item">
+
+                        <div class="dm-collapse-item__header">
+                            <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-n-4" aria-expanded="false">
+                            <i class="la la-angle-down"></i>
+                            <h6>Details of Extras Cover</h6>
+                            </a>
+                        </div>
+
+                        <div id="collapse-body-n-4" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-1c" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>Summary</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-1c" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in Generalhealthcover_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-4" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-2c" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>Preferred Provider Services</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-2c" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in Productpreferred_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-4" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-3c" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>General Health Services</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-3c" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in Generalservice_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-4" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-4c" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>Dental General</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-4c" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in DentalGeneral_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-4" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-5c" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>Dental Major</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-5c" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in DentalMajor_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="collapse-body-n-4" class="collapse dm-collapse-item__body ">
+                            <div class="callapse-nested-block">
+                                <div class="dm-collapse-item">
+                                    <div class="dm-collapse-item__header">
+                                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-6c" aria-expanded="false">
+                                            <i class="la la-angle-down"></i>
+                                            <h6>Optical</h6>
+                                        </a>
+                                    </div>
+                                    <div id="collapse-body-nested-n-6c" class="collapse dm-collapse-item__body ">
+                                        <div class="collapse-body-text">
+
+                                            <div class="card-body p-0">
+                                                <div class="table4 p-25 mb-30">
+                                                    <div class="table-responsive">
+                                                        <table class="table mb-0">
+
+                                                            <thead>
+                                                                <tr class="userDatatable-header">
+                                                                    <th>
+                                                                    </th>
+                                                                    <th>
+                                                                    </th>
+                                                                    
+                                                                    {% for fund in list_funds %}
+
+                                                                    <th>
+                                                                        <span class="userDatatable-title">{{ fund }}</span>
+                                                                    </th>
+                                                                    
+                                                                    {% endfor %}
+
+                                                                </tr>
+                                                            </thead>
+
+                                                            <tbody>
+
+                                                                {% for record in Optical_record %}
+                            
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Description}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                        
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_0}}
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="userDatatable-content">
+                                                                                {{record.Company_1}}
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+
+                                                                {% endfor %}
+
+                                                            </tbody>
+                                                        
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                {% endif %} 
+
+
+
+                <div class="dm-collapse-item">
+
+                    <div class="dm-collapse-item__header">
+                        <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-n-3" aria-expanded="false">
+                        <i class="la la-angle-down"></i>
+                        <h6>Details of Ambulance Cover</h6>
+                        </a>
+                    </div>
+
+                    <div id="collapse-body-n-3" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-1d" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Ambulance Waiting Period</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-1d" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in AmbulanceWaitingperiod_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-3" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-2d" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Service Limit Emergency</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-2d" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in Ambulanceservicelimit_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-3" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-3d" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Service Limit Non Emergency</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-3d" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in AmbulanceAmbulanceservicelimitnon_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="collapse-body-n-3" class="collapse dm-collapse-item__body ">
+                        <div class="callapse-nested-block">
+                            <div class="dm-collapse-item">
+                                <div class="dm-collapse-item__header">
+                                    <a href="#" class="item-link" data-bs-toggle="collapse" data-bs-target="#collapse-body-nested-n-4d" aria-expanded="false">
+                                        <i class="la la-angle-down"></i>
+                                        <h6>Other Provider Benefit</h6>
+                                    </a>
+                                </div>
+                                <div id="collapse-body-nested-n-4d" class="collapse dm-collapse-item__body ">
+                                    <div class="collapse-body-text">
+
+                                        <div class="card-body p-0">
+                                            <div class="table4 p-25 mb-30">
+                                                <div class="table-responsive">
+                                                    <table class="table mb-0">
+
+                                                        <thead>
+                                                            <tr class="userDatatable-header">
+                                                                <th>
+                                                                </th>
+                                                                <th>
+                                                                </th>
+                                                                
+                                                                {% for fund in list_funds %}
+
+                                                                <th>
+                                                                    <span class="userDatatable-title">{{ fund }}</span>
+                                                                </th>
+                                                                
+                                                                {% endfor %}
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+
+                                                            {% for record in AmbulanceAmbulanceother_record %}
+                        
+                                                                <tr>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Description}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                    
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_0}}
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="userDatatable-content">
+                                                                            {{record.Company_1}}
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+
+                                                            {% endfor %}
+
+                                                        </tbody>
+                                                    
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                </div>
+
+
+
+            </div>
+
+
+        </div>
+        </div>
+
+
+    </div>
+
+
+    <div class="row">
+    
+        <div class="col-lg-4">
+    
+            <div class="card-body">
+    
+                <div class="payment-invoice__btn d-flex justify-content-start">
+
+                    <a href="{% url 'phis:steps_start' %}" class="btn btn-primary btn-default rounded-pill text-capitalize text-white">
+                        Back<i class="ms-10 me-0 las la-arrow-left"></i>
+                    </a>
+    
+                </div>
+                
+            </div>
+    
+        </div>
+    
+    
+        <div class="col-lg-4">
+    
+            <div class="card-body">
+    
+                <div class="payment-invoice__btn 77px mt-lg-50 pt-lg-30 mt-30 pt-20 ">
+    
+    
+                    <button type="button" class="btn border rounded-pill bg-normal text-gray px-25 print-btn">
+                        <img src="{% static 'img/svg/printer.svg' %}" alt="printer" class="svg">print</button>
+                    
+                    <button type="button" class="btn border rounded-pill bg-normal text-gray px-25">
+                        <img src="{% static 'img/svg/upload.svg' %}" alt="upload" class="svg">download</button>
+    
+                </div>
+                
+            </div>
+    
+        </div>
+    
+        <div class="col-lg-4">
+    
+            <div class="card-body">
+    
+    
+                <div class="mt-lg-50 pt-lg-30 mt-30 pt-20">
+    
+                    <a href="{% url 'phis:phis_app' %}" class="btn btn-default btn-block rounded-pill color-primary btn-outline-primary">
+                        Return Dashboard
+                    </a>
+                    
+                </div>
+                
+            </div>
+    
+        </div>
+    
+    </div>
+
+</div>
+
+
+{% endblock %}

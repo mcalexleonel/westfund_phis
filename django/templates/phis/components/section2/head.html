@@ -1,0 +1,37 @@
+{% load static %}
+
+    <div class="row">
+        <div class="col">
+            
+            <div class="card card-default card-md mb-4">
+                <div class="card-body">
+                    <div class="dm-select-list d-flex ">
+                        <div class="dm-select ">
+                            <select name="select-company" id="select-company" class="form-control ">
+                                {% for company in qs_funds %}
+                                    <option value="{{ company.funditemid }}">{{ company.fundname }} - Products : {{ company.Num_Products }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="col">
+            <div class="card card-default card-md mb-4">
+                <div class="card-body">
+                    <div class="dm-button-list d-flex flex-wrap">
+
+                            <button name="button-sc" value= "{{progress}}" class="btn btn-default btn-rounded color-primary btn-outline-primary ">
+                                Select Fund
+                            </button>
+
+                    
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>

@@ -1,0 +1,120 @@
+
+{% load static %}
+
+
+    <div class="form-element">
+        <div class="row">
+
+            <div class="col-lg-6">
+                <div class="row">
+
+                    <div class="col-12">
+                        <div class="card card-default card-md mb-4">
+
+                            <div class="card-body">
+
+                                <div class="form-group select-px-15 tagSelect-rtl">
+                                    <label for="tag" class="il-gray fs-14 fw-500 align-center mb-10">Product Group</label>
+                                    <div class="dm-select ">
+                                        <select name="productgroup" id="select-tag" class="form-control " multiple="multiple">
+                                            {% for var in groupcode %}
+                                                <option value="{{ var }}" >{{ var }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                {% if filters.product != 'General' %}
+                                    <div class="form-group select-px-15 tagSelect-rtl">
+                                        <label for="tag" class="il-gray fs-14 fw-500 align-center mb-10">Hospital Tier</label>
+                                        <div class="dm-select ">
+                                            <select name="hospitalTier" id="select-tag1" class="form-control " multiple="multiple">
+                                                {% for var in hospitaltier %}
+                                                    <option value="{{ var }}" >{{ var }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+                                {% endif %}
+
+
+                                <div class="form-group select-px-15 tagSelect-rtl">
+                                    <label for="tag" class="il-gray fs-14 fw-500 align-center mb-10">Provider Services</label>
+                                    <div class="dm-select ">
+                                        <select name="providerservices" id="select-tag2" class="form-control " multiple="multiple">
+                                            {% for var in providerservices %}
+                                                <option value="{{ var }}" >{{ var }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="row">
+
+                    <div class="col-lg-12">
+                        <div class="card card-default card-md mb-4">
+
+                            <div class="card-body pb-md-30">
+
+                                <div class="form-group select-px-15 tagSelect-rtl">
+                                    <label for="tag" class="il-gray fs-14 fw-500 align-center mb-10">Dependants</label>
+                                    <div class="dm-select ">
+                                        <select name="whoiscovered" id="select-tag4" class="form-control " multiple="multiple">
+                                            {% for var in whoiscovered %}
+                                                <option value="{{ var }}" >{{ var }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                {% if filters.product != 'General' %}
+                                
+                                    <div class="form-group select-px-15 tagSelect-rtl">
+                                        <label for="tag" class="il-gray fs-14 fw-500 align-center mb-10">Medical Services</label>
+                                        <div class="dm-select ">
+                                            <select name="medicalservices" id="select-tag5" class="form-control " multiple="multiple">
+                                                {% for var in medicalservices %}
+                                                    <option value="{{ var }}" >{{ var }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                {% endif %}
+
+                                <div class="form-group select-px-15 tagSelect-rtl">
+                                    <label for="tag" class="il-gray fs-14 fw-500 align-center mb-10">Health Services</label>
+                                    <div class="dm-select ">
+                                        <select name="healthservices" id="select-tag6" class="form-control " multiple="multiple">
+                                            {% for var in generalhealthservices %}
+                                                <option value="{{ var }}" >{{ var }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+
+
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
